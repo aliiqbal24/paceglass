@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.070
+Is your node stuck, or just slow?
+
+2
+00:00:03.420 --> 00:00:05.070
+One number won’t tell you.
+
+3
+00:00:05.460 --> 00:00:07.950
+Log both heights as the network moves.
+
+4
+00:00:08.730 --> 00:00:10.300
+Here, we’re catching up.
+
+5
+00:00:11.030 --> 00:00:13.910
+Now look. The local height stopped moving.
+
+6
+00:00:14.380 --> 00:00:16.360
+So the estimate disappears.
+
+7
+00:00:17.340 --> 00:00:18.710
+Share a replay.
+
+8
+00:00:18.860 --> 00:00:20.630
+Anyone helping can step through the stall
+
+9
+00:00:20.630 --> 00:00:23.210
+without your raw heights, logs, or wallet.
+
+10
+00:00:25.180 --> 00:00:26.800
+That’s Paceglass.
+
