@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; font-src 'self' file:; img-src 'self' file: blob: data:; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Paceglass • Tari Universe sync companion</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="styles.css">
+<script src="core.js" defer></script><script src="paint.js" defer></script><script src="trail.js" defer></script><script src="ui.js" defer></script>
+</head>
+<body>
+<header><div class="wordmark"><img src="mark.svg" alt="" width="36" height="36">Paceglass<span>for Tari Universe</span></div><nav><button id="why">How it works</button><button class="ink" id="start">New session <b>+</b></button></nav></header>
+<main>
+<div class="intro">
+<div><div class="label" id="mode">EXAMPLE SESSION</div><h1>Is my node catching up?</h1></div>
+<div class="tabs" id="samples" aria-label="Example scenarios"><button id="steady" aria-pressed="true">Steady</button><button id="stall" aria-pressed="false">Stalled</button><button id="done" aria-pressed="false">At tip</button></div>
+<button id="example" hidden>Show examples</button>
+</div>
+<section id="scrub" hidden>
+<div><small id="sourceLabel"></small><h2>Watch the gap change</h2></div>
+<div class="scrubber"><button id="play" class="ink" type="button">Play changes</button><input id="step" type="range" min="1" step="1" aria-label="Replay reading"><output id="stepLabel" for="step"></output></div>
+</section>
+<section class="board">
+<div class="left">
+<article class="chart">
+<div class="over"><div><div id="state" role="status">Catching up</div><div id="gap"></div></div>
+<div class="eta"><small>EST. TIME LEFT</small><strong id="eta"></strong></div></div>
+<canvas id="graph" role="img" aria-label="Height gap by elapsed time"></canvas>
+<div class="bottom"><span id="legend"></span><span id="version"></span></div>
+</article>
+<div class="readback"><div><div class="label">NET PACE</div><strong id="pace"></strong></div><div><div class="label">LOCAL GAIN</div><strong id="advance"></strong></div><div><div class="label">TIP GAIN</div><strong id="drift"></strong></div><div><div class="label">WINDOW</div><strong id="window"></strong></div></div>
+<p id="advice"></p>
+</div>
+<aside>
+<div class="row"><h2>Readings</h2><button id="undo" hidden>Undo last</button><span id="count"></span></div>
+<form id="add" hidden>
+<label for="pair">Local height / tip height</label><div class="row"><input type="text" spellcheck="false" autocomplete="off" id="pair" placeholder="428761 / 429515" maxlength="30"><button class="ink">Log</button></div>
+<div class="row meta"><span id="elapsed"></span><button type="button" id="batch">Paste a series</button></div>
+</form>
+<div id="hint" role="alert"></div>
+<div class="scroll"><table>
+<thead><tr><th>Time</th><th>Local</th><th>Tip</th><th>Gap</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div id="empty" hidden>To start, enter a pair from the Local node sync section of Connections in Tari Universe.</div>
+<div id="outgoing" class="export"><button id="image" class="accent">Get support card <b>↓</b></button><button id="copy">Copy summary</button></div>
+<button id="replay" type="button">Make a replay link ↗</button>
+<p class="privacy" id="privateNote">The card and summary leave out raw heights, times of day, logs and device details.</p>
+</aside>
+</section>
+<section class="extras">
+<div class="pane"><div class="row"><h2>Compare sessions</h2><button id="pin">Pin pace</button></div><div id="compare"></div><p id="compareNote"></p></div>
+<div class="pane"><div class="row"><h2>Release check</h2><button id="update">Refresh</button></div><div id="release"></div><p id="releaseNote" role="status"></p></div>
+</section>
+<div id="note" class="pane" hidden><h2>Did the chart help?</h2><p>Share what you did next. Leave out numbers, links, addresses and logs. Your readings stay here.</p><a href="https://github.com/aliiqbal24/paceglass/issues/new?title=A+field+note+from+Tari+Universe&amp;body=This+note+is+public.+Please+leave+out+addresses%2C+machine+details%2C+heights%2C+log+files%2C+private+information+and+replay+links.%0A%0AI+tried+Paceglass+with+%5Bmy+own+readings+%2F+a+simulated+example%5D.%0A%0AWhat+I+wanted+to+know%0A%0AWhat+the+graph+showed%0A%0AWhat+I+did+next%2C+or+what+was+missing%0A" rel="noreferrer" target="_blank">Write a public note on GitHub ↗</a></div>
+</main>
+<footer><span>Independent tool · No wallet connection · <a href="demo.html" target="_blank" rel="noreferrer">28s tour ↗</a></span><span><a href="https://github.com/tari-project/universe/blob/v1.6.24/src/components/sync/LocalNodeSync.tsx" target="_blank" rel="noreferrer">Field reference ↗</a> <button id="clear">Clear session</button></span></footer>
+<dialog id="modal"><div class="row"><h2 id="caption"></h2><button id="close" aria-label="Close">×</button></div>
+<div class="sheet" id="help" hidden>
+<h3>Find the numbers</h3>
+<p>In Tari Universe v1.6.24, open Settings → Connections during local node sync. Look for the local height and the tip, shown as a pair during Header or Block sync. Remote nodes and completed sync can hide this panel. Skip peer counts.</p>
+<h3>Measure one stage at a time</h3>
+<p>Log at least three pairs over 30 seconds or more. Keep this tab open. Start a new session if the stage changes. Pin one pace to compare against your next session on this device. Manually entered readings and pinned values disappear on reload. A replay link can be reopened.</p>
+<h3>Read the slope</h3>
+<p>The gap is tip minus local. We take its median rate of decrease across every pair of the last six readings. The time range divides today’s gap by the upper and lower quartile rates, rounded outward. This range describes recent variation. Sudden stalls suppress the estimate. A decrease in either height starts a new baseline.</p>
+<h3>Private by default</h3>
+<p>We never connect to a node or ask for a wallet, address or logs. Release refresh contacts GitHub only when requested and sends no readings. Replay links reveal up to 12 gaps, relative timing and changes to the tip. Review before sharing. No analytics or tracking.</p>
+</div>
+<form class="sheet" id="begin" hidden>
+<p>Open Tari Universe → Settings → Connections. Look for <strong>Local node sync</strong>. Choose the stage next to the height pair. Peer counts are a separate step.</p>
+<label for="stage">Sync stage</label><select id="stage"><option>Block</option><option>Header</option></select>
+<label for="build">Tari Universe release <span>optional</span></label><input id="build" placeholder="1.6.24" autocomplete="off" maxlength="11">
+<p id="warning"></p><button class="ink wide">Start logging →</button></form>
+<form class="sheet" id="importer" hidden>
+<p>Paste elapsed seconds, a comma and the two heights. Keep one stage per series. This replaces the current readings. No log files or private details.</p>
+<label for="series">One reading per line</label><textarea spellcheck="false" maxlength="6000" id="series" rows="6" placeholder="0, 80410 / 80600&#10;60, 80470 / 80601&#10;120, 80530 / 80601"></textarea>
+<button class="ink wide">Use these readings →</button>
+</form>
+<section class="sheet" id="share" hidden>
+<p id="scope"></p>
+<p>Anyone with this link can see these changes. The replay leaves out raw heights, start time, software version and device details. Treat it as public.</p>
+<label for="trailLink">Review your link before sharing</label><textarea id="trailLink" readonly rows="4" spellcheck="false"></textarea>
+<div class="row"><button type="button" id="linkCopy" class="ink">Copy link</button><a target="_blank" rel="noreferrer" id="linkPreview">Try it first ↗</a></div>
+</section><div id="text" class="sheet" hidden><textarea readonly id="summary" rows="9"></textarea></div><div id="error" role="alert"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
